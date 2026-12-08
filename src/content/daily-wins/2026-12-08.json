@@ -2,7 +2,7 @@
   "date": "2026-12-08",
   "wins": [
     {
-      "id": "win-2026-12-08-q8h23",
+      "id": "win-2026-12-08-x4egx",
       "sport": "NHL",
       "betType": "parlay",
       "wager": 500,
@@ -20,7 +20,7 @@
       "phantomIncomeNote": "If this bettor had $379,500 in losses elsewhere, they'd still owe $9,108 in 'phantom income' tax under 2026 OBBBA rules."
     },
     {
-      "id": "win-2026-12-08-sx1br",
+      "id": "win-2026-12-08-aaj58",
       "sport": "March Madness",
       "betType": "parlay",
       "wager": 50,
@@ -38,7 +38,7 @@
       "phantomIncomeNote": "If this bettor had $21,950 in losses elsewhere, they'd still owe $527 in 'phantom income' tax under 2026 OBBBA rules."
     },
     {
-      "id": "win-2026-12-08-rveam",
+      "id": "win-2026-12-08-2xgmw",
       "sport": "NBA",
       "betType": "sgp",
       "wager": 20,
@@ -56,7 +56,7 @@
       "phantomIncomeNote": "If this bettor had $5,380 in losses elsewhere, they'd still owe $129 in 'phantom income' tax under 2026 OBBBA rules."
     },
     {
-      "id": "win-2026-12-08-mq4qt",
+      "id": "win-2026-12-08-bl36a",
       "sport": "MLB",
       "betType": "futures",
       "wager": 10,
@@ -73,7 +73,7 @@
       "phantomIncomeNote": null
     },
     {
-      "id": "win-2026-12-08-qxf2s",
+      "id": "win-2026-12-08-pnpiz",
       "sport": "UFC",
       "betType": "straight",
       "wager": 200,
@@ -90,7 +90,7 @@
       "phantomIncomeNote": null
     }
   ],
-  "generatedAt": "2026-12-08T00:25:06.640Z",
+  "generatedAt": "2026-12-08T22:17:03.461Z",
   "totalPayouts": 410000,
   "totalTaxes": 110698
 }
