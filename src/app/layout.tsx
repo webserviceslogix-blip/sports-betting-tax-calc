@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import Header from "@/components/ui/Header";
 import Footer from "@/components/ui/Footer";
+import { SITE_OG_IMAGE } from "@/lib/seo-metadata";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -18,11 +19,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://bettaxcalc.com"),
   title: {
-    default: "Sports Betting Tax Calculator 2026 | Federal & State Tax Estimator",
+    default: "Free Sports Betting Tax Calculator 2026 | 50 States",
     template: "%s | BetTaxCalc",
   },
   description:
-    "Free sports betting tax calculator for 2026. Calculate federal and state taxes on gambling winnings, including the new OBBBA 90% loss deduction cap and phantom income. All 50 states covered.",
+    "Free 2026 sports betting tax calculator for 2027 filing. Instant federal and state estimates, including the 90% loss cap and $2,000 W-2G rules.",
   keywords: [
     "sports betting tax calculator",
     "gambling winnings tax calculator",
@@ -38,23 +39,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "BetTaxCalc",
-    title: "Sports Betting Tax Calculator 2026 | Federal & State Tax Estimator",
+    title: "Free Sports Betting Tax Calculator 2026 | 50 States",
     description:
-      "Free sports betting tax calculator for 2026. Calculate federal and state taxes including the new OBBBA 90% loss deduction cap.",
-    images: [
-      {
-        url: "/og-image.svg",
-        width: 1200,
-        height: 630,
-        alt: "BetTaxCalc — Sports Betting Tax Calculator 2026",
-      },
-    ],
+      "Free 2026 sports betting tax calculator for 2027 filing. Instant federal and state estimates, including the 90% loss cap and $2,000 W-2G rules.",
+    images: [SITE_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sports Betting Tax Calculator 2026",
+    title: "Free Sports Betting Tax Calculator 2026 | 50 States",
     description:
-      "Calculate your sports betting taxes for all 50 states. Updated for 2026 OBBBA rules.",
+      "Free 2026 sports betting tax calculator for 2027 filing. Instant federal and state estimates, including the 90% loss cap and $2,000 W-2G rules.",
   },
   alternates: {
     canonical: './',

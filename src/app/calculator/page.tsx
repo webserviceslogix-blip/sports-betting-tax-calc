@@ -2,11 +2,16 @@ import type { Metadata } from 'next';
 import TaxCalculator from '@/components/calculators/TaxCalculator';
 import RelatedTools from '@/components/ui/RelatedTools';
 import AuthorBio from '@/components/ui/AuthorBio';
+import { pageSocialMetadata } from '@/lib/seo-metadata';
+
+const title = 'Taxes on Gambling Winnings Calculator 2026 | Free Tool';
+const description =
+  'Free calculator for taxes on gambling winnings in 2026. Enter income, state, wins, and losses for an instant federal and state estimate with the 90% cap.';
 
 export const metadata: Metadata = {
-  title: 'Calculate Your Sports Betting Tax | Free 2026 Estimator',
-  description:
-    'Free sports betting tax calculator for 2026. Enter your income, state, and winnings to instantly see your federal and state tax. Includes OBBBA 90% loss cap and phantom income. All 50 states.',
+  title: { absolute: title },
+  description,
+  ...pageSocialMetadata(title, description),
 };
 
 export default function CalculatorPage() {
