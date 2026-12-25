@@ -1,11 +1,16 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import EmailCapture from "@/components/ui/EmailCapture";
+import { pageSocialMetadata } from "@/lib/seo-metadata";
+
+const title = "Free Sports Betting Tax Calculator 2026 | 50 States";
+const description =
+  "Free 2026 sports betting tax calculator for 2027 filing. Instant federal and state estimates, including the 90% loss cap and $2,000 W-2G rules.";
 
 export const metadata: Metadata = {
-  title: "Sports Betting Tax Calculator 2026 | Free Federal & State Tax Estimator",
-  description:
-    "Calculate your sports betting taxes for free. Updated for 2026 OBBBA rules with the 90% loss deduction cap. Covers all 50 states, phantom income, and W-2G thresholds.",
+  title,
+  description,
+  ...pageSocialMetadata(title, description),
 };
 
 const features = [
