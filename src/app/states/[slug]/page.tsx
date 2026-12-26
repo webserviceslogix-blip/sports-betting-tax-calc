@@ -5,6 +5,8 @@ import { getAllStates, getState, type StateData } from '@/lib/tax-calculator';
 import { getStateContent } from '@/data/state-content';
 import TaxCalculator from '@/components/calculators/TaxCalculator';
 import EmailCapture from '@/components/ui/EmailCapture';
+import AdsterraBanner320 from '@/components/ads/AdsterraBanner320';
+import AdsterraNativeBanner from '@/components/ads/AdsterraNativeBanner';
 
 // Pre-render all 51 state pages at build time
 export function generateStaticParams() {
@@ -111,6 +113,7 @@ export default async function StatePage({
           Calculate Your {state.name} Sports Betting Tax
         </h2>
         <TaxCalculator defaultState={state.code} />
+        <AdsterraBanner320 />
       </section>
 
       {/* Key Facts */}
@@ -250,6 +253,8 @@ export default async function StatePage({
           <p className="text-gray-600 leading-relaxed">{content.recentChanges}</p>
         </section>
       )}
+
+      <AdsterraNativeBanner />
 
       {/* State-Specific FAQ */}
       <section className="mb-12 max-w-3xl">

@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import TaxCalculator from '@/components/calculators/TaxCalculator';
 import RelatedTools from '@/components/ui/RelatedTools';
 import AuthorBio from '@/components/ui/AuthorBio';
+import AdsterraBanner320 from '@/components/ads/AdsterraBanner320';
+import AdsterraNativeBanner from '@/components/ads/AdsterraNativeBanner';
 
 export const metadata: Metadata = {
   title: 'Calculate Your Sports Betting Tax | Free 2026 Estimator',
@@ -26,6 +28,8 @@ export default function CalculatorPage() {
 
       {/* Calculator */}
       <TaxCalculator />
+
+      <AdsterraBanner320 />
 
       {/* Below-Calculator Content (SEO + AI Citation) */}
       <div className="mt-16 max-w-3xl">
@@ -61,6 +65,8 @@ export default function CalculatorPage() {
           deductions at the state level regardless of federal rules.
         </p>
       </div>
+
+      <AdsterraNativeBanner />
 
       {/* Author Bio */}
       <div className="max-w-3xl mt-8">

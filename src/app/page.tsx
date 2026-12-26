@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import EmailCapture from "@/components/ui/EmailCapture";
+import AdsterraNativeBanner from "@/components/ads/AdsterraNativeBanner";
 
 export const metadata: Metadata = {
   title: "Sports Betting Tax Calculator 2026 | Free Federal & State Tax Estimator",
@@ -279,6 +280,10 @@ export default function HomePage() {
           <EmailCapture variant="banner" />
         </div>
       </section>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <AdsterraNativeBanner />
+      </div>
 
       {/* FAQ Schema / Quick Answers */}
       <section className="py-16 bg-gray-50">
