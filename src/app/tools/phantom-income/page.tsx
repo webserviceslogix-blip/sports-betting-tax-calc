@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import PhantomIncomeCalc from '@/components/calculators/PhantomIncomeCalc';
 import RelatedTools from '@/components/ui/RelatedTools';
+import BreadcrumbJsonLd from '@/components/ui/BreadcrumbJsonLd';
 
 export const metadata: Metadata = {
   title: 'Phantom Income Calculator 2026 | OBBBA 90% Loss Deduction Cap',
@@ -54,6 +55,13 @@ export default function PhantomIncomePage() {
       </div>
 
       <RelatedTools currentPath="/tools/phantom-income" />
+
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Home', path: '/' },
+          { name: 'Phantom Income Calculator', path: '/tools/phantom-income' },
+        ]}
+      />
     </div>
   );
 }

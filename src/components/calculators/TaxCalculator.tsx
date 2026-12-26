@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
+import Link from 'next/link';
 import { calculateTax, calculateComparison, getAllStates, type FilingStatus, type TaxYear } from '@/lib/tax-calculator';
 import { formatCurrency, formatPercent } from '@/lib/format';
 import EmailCapture from '@/components/ui/EmailCapture';
@@ -127,6 +128,12 @@ export default function TaxCalculator({ defaultState }: TaxCalculatorProps) {
           {selectedState?.noIncomeTax && (
             <p className="mt-1 text-xs text-green-600">
               {selectedState.name} has no state income tax on gambling winnings
+            </p>
+          )}
+          {selectedState && !selectedState.noIncomeTax && !selectedState.lossDeductionAllowed && (
+            <p className="mt-1 text-xs text-red-600">
+              {selectedState.name} does not allow gambling loss deductions on the
+              state return. State tax is calculated on full winnings.
             </p>
           )}
         </div>
@@ -269,7 +276,7 @@ export default function TaxCalculator({ defaultState }: TaxCalculatorProps) {
                 <p className="text-sm text-amber-700 mt-1 leading-relaxed">
                   Under 2026 rules, you can only deduct 90% of your{' '}
                   {formatCurrency(gamblingLosses)} in losses ({formatCurrency(result.deductibleLosses)}).
-                  The remaining {formatCurrency(result.phantomIncome)} is &quot;phantom
+                  The remaining {formatCurrency(result.phantomIncome)}{' '}is &quot;phantom
                   income&quot; — taxable even though you didn&apos;t actually earn it.
                 </p>
               </div>
@@ -278,14 +285,31 @@ export default function TaxCalculator({ defaultState }: TaxCalculatorProps) {
         )}
 
         {/* W-2G Alert */}
-        <div className={`rounded-xl p-5 ${result.w2gTriggered ? 'bg-blue-50 border border-blue-200' : 'bg-gray-50 border border-gray-200'}`}>
-          <h4 className={`font-semibold text-sm ${result.w2gTriggered ? 'text-blue-800' : 'text-gray-700'}`}>
-            W-2G Form: {result.w2gTriggered ? 'Likely Required' : 'Not Required'}
+        <div className="rounded-xl p-5 bg-gray-50 border border-gray-200">
+          <h4 className="font-semibold text-sm text-gray-700">
+            W-2G Form: Depends on each bet
           </h4>
-          <p className={`text-sm mt-1 ${result.w2gTriggered ? 'text-blue-700' : 'text-gray-600'}`}>
-            {result.w2gExplanation}
+          <p className="text-sm mt-1 text-gray-600">
+            {result.w2gExplanation}{' '}
+            <Link href="/tools/w2g-checker" className="text-primary hover:underline">
+              Open the W-2G Checker
+            </Link>
+            .
           </p>
         </div>
+
+        {selectedState && !selectedState.noIncomeTax && !selectedState.lossDeductionAllowed && gamblingLosses > 0 && (
+          <div className="bg-red-50 border border-red-200 rounded-xl p-5">
+            <h4 className="font-semibold text-sm text-red-800">
+              {selectedState.name} does not allow gambling loss deductions
+            </h4>
+            <p className="text-sm text-red-700 mt-1 leading-relaxed">
+              {selectedState.code === 'IL'
+                ? 'Illinois starts with federal AGI and does not allow a subtraction for gambling losses. State tax is calculated on your full winnings, even if you itemize federally.'
+                : `${selectedState.name} taxes your full gambling winnings at the state level. Losses cannot offset state tax, even if you itemize federally.`}
+            </p>
+          </div>
+        )}
 
         {/* Federal Withholding Note */}
         {result.federalWithholding > 0 && (

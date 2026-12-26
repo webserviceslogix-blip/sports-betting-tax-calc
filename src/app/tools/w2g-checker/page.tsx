@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import W2GChecker from '@/components/calculators/W2GChecker';
 import RelatedTools from '@/components/ui/RelatedTools';
+import BreadcrumbJsonLd from '@/components/ui/BreadcrumbJsonLd';
 
 export const metadata: Metadata = {
   title: 'W-2G Checker 2026 | Will Your Win Trigger a W-2G Form?',
@@ -49,6 +50,13 @@ export default function W2GCheckerPage() {
       </div>
 
       <RelatedTools currentPath="/tools/w2g-checker" />
+
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Home', path: '/' },
+          { name: 'W-2G Checker', path: '/tools/w2g-checker' },
+        ]}
+      />
     </div>
   );
 }

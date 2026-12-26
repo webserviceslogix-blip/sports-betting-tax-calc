@@ -116,7 +116,7 @@ function calculateStateTax(
   }
 
   // For states that allow loss deductions, reduce the taxable gambling amount.
-  // For states that DON'T allow loss deductions (IN, MA, NC, WI), tax the full winnings.
+  // For states that DON'T allow loss deductions (IL, IN, MA, NC, WI), tax the full winnings.
   const effectiveGamblingIncome = state.lossDeductionAllowed
     ? Math.max(0, gamblingWinnings - deductibleLosses)
     : gamblingWinnings;
@@ -202,15 +202,14 @@ export function calculateTax(input: TaxInput): TaxResult {
   const effectiveRate = input.gamblingWinnings > 0 ? totalTaxOnGambling / input.gamblingWinnings : 0;
   const netTakeHome = input.gamblingWinnings - totalTaxOnGambling;
 
-  // Step 7: W-2G check (simplified — main calculator doesn't have individual wager amount)
-  // Note: For sports betting, W-2G requires BOTH: net win >= threshold AND payout >= 300x wager.
-  // Since we only know total winnings here, we check the dollar threshold only.
-  // For precise W-2G checking with the 300:1 rule, use the dedicated W-2G Checker tool.
+  // Step 7: W-2G is issued per single wager, not on annual totals.
+  // Sportsbooks generally issue Form W-2G when a single wager's net win
+  // (payout reduced by the wager) meets the reporting threshold AND the
+  // payout is at least 300 times the amount of the wager.
+  // 2025: $600; 2026: $2,000 (OBBBA); 2027: $2,100 (Rev. Proc. 2026-35).
   const w2gThreshold = input.taxYear >= 2026 ? 2000 : 600;
-  const w2gTriggered = input.gamblingWinnings >= w2gThreshold;
-  const w2gExplanation = w2gTriggered
-    ? `Your total winnings of $${input.gamblingWinnings.toLocaleString()} exceed the ${input.taxYear >= 2026 ? '$2,000' : '$600'} W-2G threshold for ${input.taxYear}. Individual wins that also meet the 300:1 odds requirement may trigger a W-2G form. Use our W-2G Checker for precise results.`
-    : `Your total winnings of $${input.gamblingWinnings.toLocaleString()} are below the ${input.taxYear >= 2026 ? '$2,000' : '$600'} W-2G threshold. No W-2G form is likely required for individual bets, but you must still report all winnings.`;
+  const w2gTriggered = false;
+  const w2gExplanation = `Form W-2G is not based on your annual total of $${input.gamblingWinnings.toLocaleString()}. A sportsbook generally issues Form W-2G when a single wager's payout, reduced by the wager (net win), is at least $${w2gThreshold.toLocaleString()} for ${input.taxYear} and the payout is at least 300 times the amount of the wager. For 2026 the sports-betting threshold is $2,000 under the OBBBA; for 2027 it is $2,100 under Rev. Proc. 2026-35. All gambling winnings are still taxable even if no W-2G is issued.`;
 
   return {
     totalIncome,

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import StateComparison from '@/components/calculators/StateComparison';
 import RelatedTools from '@/components/ui/RelatedTools';
+import BreadcrumbJsonLd from '@/components/ui/BreadcrumbJsonLd';
 
 export const metadata: Metadata = {
   title: 'State Tax Comparison Tool | Compare Sports Betting Taxes Across States',
@@ -51,6 +52,13 @@ export default function StateComparisonPage() {
       </div>
 
       <RelatedTools currentPath="/tools/state-comparison" />
+
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Home', path: '/' },
+          { name: 'State Tax Comparison Tool', path: '/tools/state-comparison' },
+        ]}
+      />
     </div>
   );
 }

@@ -261,7 +261,7 @@ function generateDefaultContent(state: {
 
   const taxExplanation = state.noIncomeTax
     ? `${state.name} does not levy a state income tax, so gambling winnings are not taxed at the state level. You will still owe federal income tax on all gambling winnings at your marginal rate (10-37%), and the IRS withholds 24% on winnings over $5,000.\n\nUnder the 2026 OBBBA (One Big Beautiful Bill Act), the federal gambling loss deduction is capped at 90%. Even though ${state.name} has no state tax, this federal cap still affects your federal tax liability.`
-    : `${state.name} taxes gambling winnings as ordinary income${state.flatRate ? ` at a flat ${(state.flatRate * 100).toFixed(2)}% rate` : ' through graduated tax brackets'}. Your gambling winnings are added to all other income and taxed accordingly.\n\n${state.lossDeductionAllowed ? `${state.name} allows gambling loss deductions following federal rules. Under the 2026 OBBBA, losses are deductible at 90% (capped at the amount of winnings) when itemizing deductions.` : `Important: ${state.name} does NOT allow gambling loss deductions at the state level. Even if you itemize on your federal return and deduct losses there, ${state.name} will tax your full gambling winnings without offset. This makes ${state.name} less favorable for bettors who have significant losses.`}`;
+    : `${state.name} taxes gambling winnings as ordinary income${state.flatRate ? ` at a flat ${(state.flatRate * 100).toFixed(2)}% rate` : ' through graduated tax brackets'}. Your gambling winnings are added to all other income and taxed accordingly.\n\n${state.lossDeductionAllowed ? `${state.name} allows gambling loss deductions following federal rules. Under the 2026 OBBBA, losses are deductible at 90% (capped at the amount of winnings) when itemizing deductions.` : state.code === 'IL' ? `Important: Illinois does not allow a deduction for gambling losses. The Illinois Department of Revenue starts the state return with federal AGI and does not allow federal itemized gambling loss deductions from Schedule A. Even if you itemize on your federal return, Illinois taxes your full gambling winnings without offset.` : `Important: ${state.name} does NOT allow gambling loss deductions at the state level. Even if you itemize on your federal return and deduct losses there, ${state.name} will tax your full gambling winnings without offset. This makes ${state.name} less favorable for bettors who have significant losses.`}`;
 
   const faq = [
     {
@@ -282,6 +282,8 @@ function generateDefaultContent(state: {
         ? `${state.name} has no state income tax, so state-level loss deductions are not applicable. You can deduct losses on your federal return if you itemize, subject to the 2026 OBBBA 90% cap.`
         : state.lossDeductionAllowed
         ? `Yes, ${state.name} allows gambling loss deductions following federal rules. You must itemize deductions, and losses are limited to the amount of your winnings. The 2026 OBBBA 90% cap applies.`
+        : state.code === 'IL'
+        ? `No. The Illinois Department of Revenue does not allow a deduction for gambling losses. Illinois starts with federal AGI and does not allow a subtraction for gambling losses or federal itemized deductions from Schedule A, so you pay Illinois tax on your full gambling winnings.`
         : `No, ${state.name} does NOT allow gambling loss deductions at the state level. Even if you deduct losses on your federal return, you will pay ${state.name} state tax on your full gambling winnings.`,
     },
   ];
@@ -300,6 +302,8 @@ function generateDefaultContent(state: {
       ? `${state.name} has no state income tax, so state-level loss deductions do not apply.`
       : state.lossDeductionAllowed
       ? `${state.name} follows federal rules for gambling loss deductions. The 2026 OBBBA 90% cap applies when itemizing.`
+      : state.code === 'IL'
+      ? `Illinois does not allow a deduction for gambling losses. Per the Illinois Department of Revenue, Illinois starts with federal AGI and does not allow federal itemized gambling loss deductions. You pay Illinois tax on full winnings regardless of losses.`
       : `${state.name} does NOT allow gambling loss deductions at the state level. You pay state tax on full winnings regardless of losses.`,
     recentChanges: state.notes,
     neighborComparison: (stateNeighbors[state.code] || []).map(n => ({

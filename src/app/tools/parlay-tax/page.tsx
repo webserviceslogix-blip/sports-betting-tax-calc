@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import ParlayTaxCalc from '@/components/calculators/ParlayTaxCalc';
 import RelatedTools from '@/components/ui/RelatedTools';
+import BreadcrumbJsonLd from '@/components/ui/BreadcrumbJsonLd';
 
 export const metadata: Metadata = {
   title: 'Parlay Tax Calculator 2026 | After-Tax Parlay Payout Estimator',
@@ -48,6 +49,13 @@ export default function ParlayTaxPage() {
       </div>
 
       <RelatedTools currentPath="/tools/parlay-tax" />
+
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Home', path: '/' },
+          { name: 'Parlay Tax Calculator', path: '/tools/parlay-tax' },
+        ]}
+      />
     </div>
   );
 }
