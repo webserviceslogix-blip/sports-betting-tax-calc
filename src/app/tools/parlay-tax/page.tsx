@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import ParlayTaxCalc from '@/components/calculators/ParlayTaxCalc';
+import TaxAffiliateCta from '@/components/TaxAffiliateCta';
 import RelatedTools from '@/components/ui/RelatedTools';
 
 export const metadata: Metadata = {
@@ -23,6 +24,11 @@ export default function ParlayTaxPage() {
       </div>
 
       <ParlayTaxCalc />
+
+      {/* Affiliate CTA — below calculator output / tax breakdown */}
+      <div className="mt-10">
+        <TaxAffiliateCta />
+      </div>
 
       <div className="mt-16 max-w-3xl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">
