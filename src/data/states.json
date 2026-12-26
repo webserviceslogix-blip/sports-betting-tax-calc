@@ -233,7 +233,7 @@
     "sportsBettingLegal": true, "onlineLegal": true, "retailLegal": true,
     "noIncomeTax": false,
     "specialRules": ["4.95% flat income tax rate", "Graduated operator tax introduced 2024", "One of the highest-handle states"],
-    "lossDeductionAllowed": true,
+    "lossDeductionAllowed": false,
     "sportsbooks": ["FanDuel", "DraftKings", "BetMGM", "Caesars", "BetRivers", "PointsBet", "Fanatics"],
     "taxAuthorityUrl": "https://tax.illinois.gov/",
     "notes": "One of the largest sports betting markets. Player registration now available online (previously in-person only)."
