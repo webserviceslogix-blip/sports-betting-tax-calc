@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Affiliate Disclosure | BetTaxCalc',
-  description: 'BetTaxCalc affiliate disclosure. Learn how we earn revenue through affiliate partnerships and how this affects our content.',
+  title: 'Affiliate Disclosure',
+  description: 'BetTaxCalc affiliate disclosure. Learn how we earn revenue through affiliate partnerships, including tax software and gambling operators, and how this affects our content.',
 };
 
 export default function AffiliateDisclosurePage() {
@@ -21,8 +21,8 @@ export default function AffiliateDisclosurePage() {
           BetTaxCalc may earn revenue through the following methods:
         </p>
         <ul className="space-y-2 mb-6">
-          <li><strong>Affiliate partnerships:</strong> We may receive compensation when you click on links to sportsbooks, casinos, or other gambling operators and sign up or make a deposit. These are clearly identified with disclosure labels.</li>
-          <li><strong>Display advertising:</strong> We may display advertisements on our pages through ad networks.</li>
+          <li><strong>Affiliate partnerships:</strong> We may receive a commission when you click on affiliate links and take a qualifying action, such as signing up, making a purchase, or making a deposit. Affiliate partners may include sportsbooks, casinos, and other gambling operators; online tax-filing software such as TurboTax, TaxSlayer, TaxAct, and FreeTaxUSA; tax recordkeeping tools; and financial or bet-tracking services. These links are identified with disclosure labels. Any commission is paid by the partner, at no additional cost to you.</li>
+          <li><strong>Display advertising:</strong> We may display advertisements on our pages through ad networks such as Google AdSense.</li>
           <li><strong>Sponsored content:</strong> Any sponsored or paid content will be clearly labeled as such.</li>
         </ul>
 
@@ -39,10 +39,12 @@ export default function AffiliateDisclosurePage() {
           <li>Which states or tools we cover</li>
         </ul>
         <p className="leading-relaxed mb-6">
-          When we recommend or link to a sportsbook, it is because we believe
-          it offers value to our users. We may receive compensation for these
-          referrals, but this does not affect the tax calculations or
-          educational content on our site.
+          When we recommend or link to a sportsbook, tax-filing product, or
+          other partner, it is because we believe it offers value to our users.
+          We may receive compensation for these referrals, but this does not
+          affect the tax calculations or educational content on our site.
+          Recommendations remain independent. Using an affiliate link does not
+          change the price you pay.
         </p>
 
         <h2 className="text-xl font-bold text-gray-900 mt-8 mb-4">FTC Compliance</h2>
@@ -57,6 +59,14 @@ export default function AffiliateDisclosurePage() {
           such as &quot;affiliate link,&quot; &quot;ad,&quot; or &quot;sponsored.&quot; If you have any
           questions about our affiliate relationships, please contact us at
           contact@bettaxcalc.com.
+        </p>
+
+        <h2 className="text-xl font-bold text-gray-900 mt-8 mb-4">Not Tax Advice</h2>
+        <p className="leading-relaxed mb-6">
+          BetTaxCalc provides tax estimates for informational and educational
+          purposes only. Nothing on this site is tax, legal, or financial
+          advice. Links to tax-filing software or other partners are not a
+          substitute for advice from a qualified tax professional.
         </p>
 
         <h2 className="text-xl font-bold text-gray-900 mt-8 mb-4">Responsible Gambling Notice</h2>
