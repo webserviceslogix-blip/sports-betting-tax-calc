@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { getAllStates, getState, type StateData } from '@/lib/tax-calculator';
 import { getStateContent } from '@/data/state-content';
 import TaxCalculator from '@/components/calculators/TaxCalculator';
+import TaxAffiliateCta from '@/components/TaxAffiliateCta';
 import EmailCapture from '@/components/ui/EmailCapture';
 
 // Pre-render all 51 state pages at build time
@@ -284,6 +285,11 @@ export default async function StatePage({
             {state.taxAuthorityUrl} &#8599;
           </a>
         </div>
+      </section>
+
+      {/* Affiliate CTA — lower section, below calculator and ranking copy */}
+      <section className="mb-12">
+        <TaxAffiliateCta />
       </section>
 
       {/* Email Capture */}
