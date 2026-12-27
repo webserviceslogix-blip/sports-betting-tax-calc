@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import TaxCalculator from '@/components/calculators/TaxCalculator';
 import RelatedTools from '@/components/ui/RelatedTools';
 import AuthorBio from '@/components/ui/AuthorBio';
+import SportsbookTaxFaq from '@/components/ui/SportsbookTaxFaq';
 
 export const metadata: Metadata = {
   title: 'Calculate Your Sports Betting Tax | Free 2026 Estimator',
@@ -56,11 +57,14 @@ export default function CalculatorPage() {
         <p className="text-gray-600 mb-6 leading-relaxed">
           Yes, but only if you itemize deductions (not the standard deduction)
           and only up to the amount of your winnings. Starting in 2026, you can
-          only deduct 90% of losses due to the OBBBA cap. Some states (Indiana,
-          Massachusetts, North Carolina, Wisconsin) do not allow gambling loss
-          deductions at the state level regardless of federal rules.
+          only deduct 90% of losses due to the OBBBA cap. Some states (Illinois,
+          Indiana, Massachusetts, North Carolina, Wisconsin) do not allow gambling
+          loss deductions at the state level regardless of federal rules.
         </p>
       </div>
+
+      {/* Additive below-the-fold DraftKings / FanDuel FAQ */}
+      <SportsbookTaxFaq />
 
       {/* Author Bio */}
       <div className="max-w-3xl mt-8">
