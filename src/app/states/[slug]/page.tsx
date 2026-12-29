@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { getAllStates, getState, type StateData } from '@/lib/tax-calculator';
 import { getStateContent } from '@/data/state-content';
 import TaxCalculator from '@/components/calculators/TaxCalculator';
+import TaxAffiliateCta from '@/components/TaxAffiliateCta';
 import EmailCapture from '@/components/ui/EmailCapture';
 import AdsterraBanner320 from '@/components/ads/AdsterraBanner320';
 import AdsterraNativeBanner from '@/components/ads/AdsterraNativeBanner';
@@ -113,7 +114,6 @@ export default async function StatePage({
           Calculate Your {state.name} Sports Betting Tax
         </h2>
         <TaxCalculator defaultState={state.code} />
-        <AdsterraBanner320 />
       </section>
 
       {/* Key Facts */}
@@ -290,6 +290,13 @@ export default async function StatePage({
           </a>
         </div>
       </section>
+
+      {/* Affiliate CTA — lower section, below calculator and ranking copy */}
+      <section className="mb-12">
+        <TaxAffiliateCta />
+      </section>
+
+      <AdsterraBanner320 />
 
       {/* Email Capture */}
       <section className="mb-12 max-w-3xl">

@@ -49,6 +49,13 @@ const tD = calculateTax({ annualIncome: 60000, filingStatus: 'single', stateCode
 // MA 5% flat, no loss deduction. Full $10K taxed = $500
 test('MA break-even state tax (no loss deduction)', tD.stateTax, 500);
 
+// Test E: IL does NOT allow loss deductions — state tax should be SAME regardless of losses
+const tE1 = calculateTax({ annualIncome: 60000, filingStatus: 'single', stateCode: 'IL', gamblingWinnings: 10000, gamblingLosses: 8000, deductionType: 'itemized', taxYear: 2026 });
+const tE2 = calculateTax({ annualIncome: 60000, filingStatus: 'single', stateCode: 'IL', gamblingWinnings: 10000, gamblingLosses: 0, deductionType: 'standard', taxYear: 2026 });
+test('IL state tax with losses = without losses (no deduction allowed)', tE1.stateTax, tE2.stateTax);
+// IL 4.95% flat, no loss deduction. Full $10K taxed = $495
+test('IL tax on full $10K winnings', tE1.stateTax, 495, 1);
+
 // === ORIGINAL TESTS (should still pass) ===
 console.log('\n=== ORIGINAL TESTS ===');
 
@@ -76,6 +83,12 @@ test('W-2G $2500/$100 NOT triggered', w2.triggered, false);
 
 const tPA = calculateTax({ annualIncome: 60000, filingStatus: 'single', stateCode: 'PA', gamblingWinnings: 10000, gamblingLosses: 0, deductionType: 'standard', taxYear: 2026 });
 test('PA flat tax on $10K', tPA.stateTax, 307);
+
+const tW2GAnnual = calculateTax({ annualIncome: 60000, filingStatus: 'single', stateCode: 'NY', gamblingWinnings: 10000, gamblingLosses: 0, deductionType: 'standard', taxYear: 2026 });
+test('Annual calculator does not flag W-2G from yearly totals', tW2GAnnual.w2gTriggered, false);
+test('Annual W-2G copy mentions single wager', tW2GAnnual.w2gExplanation.includes('single wager'), true);
+test('Annual W-2G copy notes winnings remain taxable', tW2GAnnual.w2gExplanation.includes('still taxable'), true);
+test('Annual W-2G copy mentions 2027 threshold', tW2GAnnual.w2gExplanation.includes('$2,100'), true);
 
 const t8 = calculateTax({ annualIncome: 60000, filingStatus: 'single', stateCode: 'PA', gamblingWinnings: 10000, gamblingLosses: 30000, deductionType: 'itemized', taxYear: 2026 });
 test('Losses>Wins deductible capped', t8.deductibleLosses, 10000);

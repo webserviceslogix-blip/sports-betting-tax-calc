@@ -1,7 +1,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import EmailCapture from "@/components/ui/EmailCapture";
+import SportsbookTaxFaq from "@/components/ui/SportsbookTaxFaq";
 import AdsterraNativeBanner from "@/components/ads/AdsterraNativeBanner";
+import AdsterraBanner320 from "@/components/ads/AdsterraBanner320";
 
 export const metadata: Metadata = {
   title: "Sports Betting Tax Calculator 2026 | Free Federal & State Tax Estimator",
@@ -168,6 +170,13 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Mid-page 320x50 — after the tools grid, away from hero CTAs and nav */}
+      <div className="bg-white px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <AdsterraBanner320 />
+        </div>
+      </div>
 
       {/* Popular States */}
       <section className="py-16 bg-gray-50">
@@ -379,6 +388,13 @@ export default function HomePage() {
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Additive below-the-fold DraftKings / FanDuel FAQ */}
+      <section className="py-16">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SportsbookTaxFaq className="max-w-3xl" />
         </div>
       </section>
 
