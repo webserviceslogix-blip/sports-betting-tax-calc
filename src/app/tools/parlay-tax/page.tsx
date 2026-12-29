@@ -3,6 +3,7 @@ import ParlayTaxCalc from '@/components/calculators/ParlayTaxCalc';
 import TaxAffiliateCta from '@/components/TaxAffiliateCta';
 import RelatedTools from '@/components/ui/RelatedTools';
 import BreadcrumbJsonLd from '@/components/ui/BreadcrumbJsonLd';
+import AdsterraBanner320 from '@/components/ads/AdsterraBanner320';
 
 export const metadata: Metadata = {
   title: 'Parlay Tax Calculator 2026 | After-Tax Parlay Payout Estimator',
@@ -30,6 +31,8 @@ export default function ParlayTaxPage() {
       <div className="mt-10">
         <TaxAffiliateCta />
       </div>
+
+      <AdsterraBanner320 />
 
       <div className="mt-16 max-w-3xl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">

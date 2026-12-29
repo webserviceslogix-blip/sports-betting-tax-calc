@@ -46,10 +46,10 @@ export default function EmailCapture({ variant = 'banner', className = '' }: Ema
     return (
       <div className={`rounded-xl p-6 text-center ${variant === 'footer' ? 'bg-gray-800' : 'bg-green-50 border border-green-200'} ${className}`}>
         <p className={`font-semibold ${variant === 'footer' ? 'text-green-400' : 'text-green-800'}`}>
-          You're on the list!
+          You&apos;re on the list!
         </p>
         <p className={`text-sm mt-1 ${variant === 'footer' ? 'text-gray-400' : 'text-green-700'}`}>
-          We'll send you a reminder before the April 15 tax deadline with your estimated payment dates.
+          We&apos;ll send you a reminder before the April 15 tax deadline with your estimated payment dates.
         </p>
       </div>
     );
@@ -61,7 +61,7 @@ export default function EmailCapture({ variant = 'banner', className = '' }: Ema
         <div className="flex flex-col md:flex-row md:items-center gap-4">
           <div className="flex-1">
             <h3 className="font-semibold text-gray-900">
-              Tax season is coming — don't get caught off guard
+              Tax season is coming — don&apos;t get caught off guard
             </h3>
             <p className="text-sm text-gray-600 mt-1">
               Get a free reminder before the April 15 deadline with estimated payment dates and a checklist for reporting your gambling income.
@@ -96,7 +96,7 @@ export default function EmailCapture({ variant = 'banner', className = '' }: Ema
     return (
       <div className={`bg-amber-50 border border-amber-200 rounded-xl p-5 ${className}`}>
         <h4 className="font-semibold text-amber-800 text-sm">
-          Don't forget to file your gambling income
+          Don&apos;t forget to file your gambling income
         </h4>
         <p className="text-xs text-amber-700 mt-1 mb-3">
           Get a free tax deadline reminder with estimated quarterly payment dates.
