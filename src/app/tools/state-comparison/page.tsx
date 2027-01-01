@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { getAllStates } from '@/lib/tax-calculator';
 import StateComparison from '@/components/calculators/StateComparison';
 import RelatedTools from '@/components/ui/RelatedTools';
 import BreadcrumbJsonLd from '@/components/ui/BreadcrumbJsonLd';
@@ -9,7 +10,30 @@ export const metadata: Metadata = {
     'Compare sports betting tax rates across US states side by side. See how much you save on gambling taxes in different states. Free comparison tool covering all 50 states.',
 };
 
+const COUNT_WORDS = [
+  'zero',
+  'one',
+  'two',
+  'three',
+  'four',
+  'five',
+  'six',
+  'seven',
+  'eight',
+  'nine',
+  'ten',
+] as const;
+
+function formatCountWord(count: number): string {
+  return COUNT_WORDS[count] ?? String(count);
+}
+
 export default function StateComparisonPage() {
+  const noLossDeductionStates = getAllStates().filter(
+    (s) => !s.noIncomeTax && !s.lossDeductionAllowed
+  );
+  const noLossDeductionNames = noLossDeductionStates.map((s) => s.name).join(', ');
+
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
       <div className="mb-8">
@@ -34,9 +58,9 @@ export default function StateComparisonPage() {
           no income tax at all (Alaska, Florida, Nevada, New Hampshire, South
           Dakota, Tennessee, Texas, Washington, Wyoming), while New York City
           residents can face combined state and city rates exceeding 14%.
-          Additionally, four states (Indiana, Massachusetts, North Carolina,
-          Wisconsin) do not allow gambling loss deductions at the state level,
-          which can significantly increase your effective tax rate.
+          Additionally, {formatCountWord(noLossDeductionStates.length)} states
+          ({noLossDeductionNames}) do not allow gambling loss deductions at the
+          state level, which can significantly increase your effective tax rate.
         </p>
 
         <h2 className="text-2xl font-bold text-gray-900 mb-4">
