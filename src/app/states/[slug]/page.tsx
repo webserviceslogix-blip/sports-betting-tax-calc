@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getAllStates, getState, type StateData } from '@/lib/tax-calculator';
+import { getStatePageMetadata } from '@/lib/state-page-metadata';
 import { getStateContent } from '@/data/state-content';
 import TaxCalculator from '@/components/calculators/TaxCalculator';
 import TaxAffiliateCta from '@/components/TaxAffiliateCta';
@@ -23,27 +24,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const state = getState(slug);
-  if (!state) return { title: 'State Not Found' };
-
-  const rateDisplay = state.noIncomeTax
-    ? 'No State Income Tax'
-    : state.flatRate
-    ? `${(state.flatRate * 100).toFixed(2)}% Flat Tax Rate`
-    : 'Graduated Tax Rates';
-
-  const legalNote = state.sportsBettingLegal
-    ? 'Legal'
-    : 'Not Yet Legal';
-
-  return {
-    title: `${state.name} Sports Betting Tax Calculator 2026 | ${rateDisplay}`,
-    description: `Calculate your ${state.name} sports betting taxes for 2026. ${rateDisplay} on gambling winnings. Sports betting is ${legalNote.toLowerCase()} in ${state.name}. Free calculator with OBBBA 90% loss cap.`,
-    openGraph: {
-      title: `${state.name} Sports Betting Tax Calculator 2026`,
-      description: `Free ${state.name} gambling tax calculator. ${rateDisplay} + federal tax. Updated for 2026 OBBBA rules.`,
-    },
-  };
+  return getStatePageMetadata(slug);
 }
 
 export default async function StatePage({
