@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import ParlayTaxCalc from '@/components/calculators/ParlayTaxCalc';
+import FilingYearNote from '@/components/ui/FilingYearNote';
 import TaxAffiliateCta from '@/components/TaxAffiliateCta';
 import RelatedTools from '@/components/ui/RelatedTools';
 import BreadcrumbJsonLd from '@/components/ui/BreadcrumbJsonLd';
@@ -25,6 +26,7 @@ export default function ParlayTaxPage() {
         </p>
       </div>
 
+      <FilingYearNote />
       <ParlayTaxCalc />
 
       {/* Affiliate CTA — below calculator output / tax breakdown */}

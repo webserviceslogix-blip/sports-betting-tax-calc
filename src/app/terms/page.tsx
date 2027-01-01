@@ -9,7 +9,7 @@ export default function TermsPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
       <h1 className="text-3xl font-bold text-gray-900 mb-2">Terms of Service</h1>
-      <p className="text-sm text-gray-500 mb-8">Last updated: March 29, 2026</p>
+      <p className="text-sm text-gray-500 mb-8">Last updated: January 1, 2027</p>
 
       <div className="prose prose-gray max-w-none text-gray-600 space-y-6">
         <h2 className="text-xl font-bold text-gray-900">1. Acceptance of Terms</h2>

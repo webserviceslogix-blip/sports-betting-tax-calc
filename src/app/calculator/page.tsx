@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import TaxCalculator from '@/components/calculators/TaxCalculator';
+import FilingYearNote from '@/components/ui/FilingYearNote';
 import TaxAffiliateCta from '@/components/TaxAffiliateCta';
 import RelatedTools from '@/components/ui/RelatedTools';
 import AuthorBio from '@/components/ui/AuthorBio';
@@ -29,6 +30,7 @@ export default function CalculatorPage() {
       </div>
 
       {/* Calculator */}
+      <FilingYearNote />
       <TaxCalculator />
 
       {/* Affiliate CTA — below calculator output / tax breakdown */}

@@ -5,6 +5,7 @@ import { getAllStates, getState, type StateData } from '@/lib/tax-calculator';
 import { getStatePageMetadata } from '@/lib/state-page-metadata';
 import { getStateContent } from '@/data/state-content';
 import TaxCalculator from '@/components/calculators/TaxCalculator';
+import FilingYearNote from '@/components/ui/FilingYearNote';
 import TaxAffiliateCta from '@/components/TaxAffiliateCta';
 import EmailCapture from '@/components/ui/EmailCapture';
 import AdsterraBanner320 from '@/components/ads/AdsterraBanner320';
@@ -94,6 +95,7 @@ export default async function StatePage({
         <h2 className="text-2xl font-bold text-gray-900 mb-4">
           Calculate Your {state.name} Sports Betting Tax
         </h2>
+        <FilingYearNote />
         <TaxCalculator defaultState={state.code} />
       </section>
 
