@@ -9,6 +9,13 @@ export const metadata: Metadata = {
     'Complete guide to sports betting taxes in all 50 states plus DC. See state tax rates, legal status, loss deduction rules, and use our free calculator for each state. Updated for 2026.',
 };
 
+function formatStateNameList(names: string[]): string {
+  if (names.length === 0) return '';
+  if (names.length === 1) return names[0];
+  if (names.length === 2) return `${names[0]} and ${names[1]}`;
+  return `${names.slice(0, -1).join(', ')}, and ${names[names.length - 1]}`;
+}
+
 export default function StatesHubPage() {
   const states = getAllStates();
 
@@ -17,6 +24,9 @@ export default function StatesHubPage() {
   const legalRetailOnly = states.filter((s) => s.sportsBettingLegal && !s.onlineLegal && s.retailLegal);
   const noLossDeduction = states.filter((s) => !s.noIncomeTax && !s.lossDeductionAllowed && s.sportsBettingLegal);
   const notLegalStates = states.filter((s) => !s.sportsBettingLegal);
+  const tableNoLossDeductionNames = states
+    .filter((s) => !s.noIncomeTax && !s.lossDeductionAllowed)
+    .map((s) => s.name);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -241,7 +251,7 @@ export default function StatesHubPage() {
           The 2026 OBBBA (One Big Beautiful Bill Act) added a new wrinkle:
           gambling loss deductions are now capped at 90% of losses at the
           federal level. Some states follow this federal cap, while others have
-          their own rules. Indiana, Massachusetts, North Carolina, and Wisconsin
+          their own rules. {formatStateNameList(tableNoLossDeductionNames)}{' '}
           don&apos;t allow gambling loss deductions at all at the state level.
         </p>
         <p className="text-gray-600 leading-relaxed">
